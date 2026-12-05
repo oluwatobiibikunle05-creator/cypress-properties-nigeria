@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cypress Estates | Luxury Real Estate Nigeria</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #171717;
+  background: white;
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #d5b16c;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.2)),
+  url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero small {
+  color: #e0bd78;
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 68px);
+  margin: 20px 0;
+}
+
+.hero p {
+  line-height: 1.8;
+  color: #eee;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #d5b16c;
+  color: #111;
+  padding: 15px 24px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+}
+
+.section {
+  padding: 75px 7%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.heading h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.heading p {
+  color: #777;
+  line-height: 1.7;
+}
+
+.search {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.search input,
+.search select {
+  padding: 13px;
+  border: 1px solid #ddd;
+  min-width: 180px;
+  font-size: 14px;
+}
+
+.properties {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.property {
+  border: 1px solid #eee;
+  background: white;
+  overflow: hidden;
+}
+
+.property img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.property-info {
+  padding: 20px;
+}
+
+.property h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.price {
+  color: #a47b35;
+  font-weight: bold;
+}
+
+.location {
+  color: #777;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.details {
+  color: #777;
+  font-size: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #eee;
+}
+
+.property .btn {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.about {
+  background: #f7f5f0;
+  text-align: center;
+}
+
+.about p {
+  max-width: 750px;
+  margin: 20px auto;
+  color: #666;
+  line-height: 1.9;
+}
+
+.contact {
+  background: #151515;
+  color: white;
+  text-align: center;
+}
+
+.contact h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.contact p {
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+footer {
+  background: #090909;
+  color: #aaa;
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #20b85a;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  z-index: 20;
+  font-weight: bold;
+}
+
+@media(max-width: 800px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 0 7px;
+  }
+
+  .properties {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CYPRESS ESTATES</div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#properties">PROPERTIES</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <small>LUXURY REAL ESTATE • NIGERIA</small>
+
+    <h1>Find Your Dream Property.</h1>
+
+    <p>
+      Discover beautiful houses, luxury apartments
+      and valuable land across Lagos and Nigeria.
+      Your next investment starts here.
+    </p>
+
+    <a href="#properties" class="btn">
+      EXPLORE PROPERTIES
+    </a>
+
+  </div>
+</section>
+
+<section class="section" id="properties">
+
+  <div class="heading">
+    <small>DISCOVER YOUR NEXT HOME</small>
+    <h2>Featured Properties</h2>
+    <p>Explore our demonstration property listings.</p>
+  </div>
+
+  <div class="search">
+
+    <input id="searchInput" type="text"
+    placeholder="Search property or location..."
+    oninput="filterProperties()">
+
+    <select id="locationFilter" onchange="filterProperties()">
+      <option value="">All locations</option>
+      <option value="Lagos">Lagos</option>
+      <option value="Abuja">Abuja</option>
+      <option value="Ogun">Ogun</option>
+    </select>
+
+    <select id="typeFilter" onchange="filterProperties()">
+      <option value="">All property types</option>
+      <option value="House">House</option>
+      <option value="Apartment">Apartment</option>
+      <option value="Land">Land</option>
+    </select>
+
+  </div>
+
+  <div class="properties" id="propertyList">
+
+    <div class="property"
+    data-location="Lagos" data-type="House">
+
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800" alt="Modern house">
+
+      <div class="property-info">
+
+        <div class="price">Price: Contact us</div>
+
+        <h3>Luxury 4-Bedroom House</h3>
+
+        <div class="location">Lekki, Lagos</div>
+
+        <div class="details">
+          4 Bedrooms • 5 Bathrooms • Parking
+        </div>
+
+        <a class="btn"
+        href="https://wa.me/2349113857261?text=Hello%20Cypress%20Estates%2C%20I%20am%20interested%20in%20the%20Lekki%20sample%20house.">
+        ENQUIRE NOW
+        </a>
+
+      </div>
+    </div>
+
+    <div class="property"
+    data-location="Abuja" data-type="Apartment">
+
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Modern apartment">
+
+      <div class="property-info">
+
+        <div class="price">Price: Contact us</div>
+
+        <h3>Luxury 2-Bedroom Apartment</h3>
+
+        <div class="location">Wuse, Abuja</div>
+
+        <div class="details">
+          2 Bedrooms • 2 Bathrooms • Balcony
+        </div>
+
+        <a class="btn"
+        href="https://wa.me/2349113857261?text=Hello%20Cypress%20Estates%2C%20I%20am%20interested%20in%20the%20Abuja%20sample%20apartment.">
+        ENQUIRE NOW
+        </a>
+
+      </div>
+    </div>
+
+    <div class="property"
+    data-location="Ogun" data-type="Land">
+
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800" alt="Green land">
+
+      <div class="property-info">
+
+        <div class="price">Price: Contact us</div>
+
+        <h3>Residential Land</h3>
+
+        <div class="location">Mowe, Ogun State</div>
+
+        <div class="details">
+          Plot size: To be confirmed
+        </div>
+
+        <a class="btn"
+        href="https://wa.me/2349113857261?text=Hello%20Cypress%20Estates%2C%20I%20am%20interested%20in%20the%20Ogun%20sample%20land.">
+        ENQUIRE NOW
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+  <p style="text-align:center;color:#888;font-size:11px;margin-top:25px">
+    Demonstration listings only. Availability, prices and property details are not verified.
+  </p>
+
+</section>
+
+<section class="section about" id="about">
+
+  <div class="heading">
+    <small>WHO WE ARE</small>
+    <h2>About Cypress Estates</h2>
+  </div>
+
+  <p>
+    Cypress Estates is a real estate brand focused on helping
+    people discover property opportunities across Lagos and
+    other parts of Nigeria. We aim to make finding your next
+    home or investment property easier.
+  </p>
+
+</section>
+
+<section class="section contact" id="contact">
+
+  <small style="color:#d5b16c">LET'S CONNECT</small>
+
+  <h2>Ready to Find Your Property?</h2>
+
+  <p>
+    Speak with Cypress Estates directly on WhatsApp.
+  </p>
+
+  <a class="btn"
+  href="https://wa.me/2349113857261?text=Hello%20Cypress%20Estates%2C%20I%20want%20to%20make%20a%20property%20enquiry.">
+  CONTACT US ON WHATSAPP
+  </a>
+
+</section>
+
+<footer>
+  <p>© 2026 CYPRESS ESTATES. All Rights Reserved.</p>
+  <p>Lagos • Abuja • Ogun • Across Nigeria</p>
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/2349113857261"
+target="_blank" rel="noopener">
+  WhatsApp Us
+</a>
+
+<script>
+function filterProperties() {
+
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const location = document.getElementById("locationFilter").value;
+
+  const type = document.getElementById("typeFilter").value;
+
+  document.querySelectorAll(".property").forEach(property => {
+
+    const text = property.innerText.toLowerCase();
+
+    const matchesSearch = text.includes(search);
+
+    const matchesLocation =
+      !location || property.dataset.location === location;
+
+    const matchesType =
+      !type || property.dataset.type === type;
+
+    property.style.display =
+      matchesSearch && matchesLocation && matchesType
+      ? "block" : "none";
+
+  });
+
+}
+</script>
+
+</body>
+</html>
